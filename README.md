@@ -1,6 +1,6 @@
 ![Deep Crawl · 深度爬取 · by lesbella chen](assets/cover.jpg)
 
-[中文介绍](README.zh-CN.md) · [Field notes](cases/README.md) · [Optional tools](ENGINES.md) · [Contribute](CONTRIBUTING.md)
+[中文介绍](README.zh-CN.md) · [Field notes](cases/README.md) · [Optional tools](ENGINES.md) · [Contribute](CONTRIBUTING.md) · [MIT License](LICENSE)
 
 # Deep Crawl
 

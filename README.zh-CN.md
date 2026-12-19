@@ -1,6 +1,6 @@
 ![深度爬取 · Deep Crawl · by lesbella chen](assets/cover.jpg)
 
-[English](README.md) · [实测数据](cases/README.md) · [使用说明](usage.zh-CN.md)
+[English](README.md) · [实测数据](cases/README.md) · [使用说明](usage.zh-CN.md) · [MIT 许可证](LICENSE)
 
 # 先抓你想看的。没抓到的，也有记录。
 
