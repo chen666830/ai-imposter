@@ -1,0 +1,3 @@
+scrapling==0.5.4
+crawl4ai==0.9.6
+curl_cffi==0.17.1

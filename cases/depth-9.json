@@ -1,0 +1,153 @@
+{
+  "mode": "public",
+  "first": {
+    "attempted": 3,
+    "unique": 3,
+    "duplicate": 0,
+    "empty": 0,
+    "errors": 0,
+    "linked": 0,
+    "waiting": 77,
+    "max_depth": 1
+  },
+  "final": {
+    "attempted": 12,
+    "unique": 12,
+    "duplicate": 0,
+    "empty": 0,
+    "errors": 0,
+    "linked": 0,
+    "waiting": 197,
+    "max_depth": 9
+  },
+  "second": {
+    "attempted": 9,
+    "new_unique": 9,
+    "from_first_gaps": 1,
+    "new_paths": 8
+  },
+  "limits": {
+    "pages": 12,
+    "reserve": 6,
+    "depth": 9,
+    "per_host": 30,
+    "fanout": 2,
+    "first_depth": 1
+  },
+  "gap_reasons": {
+    "budget": 184,
+    "depth": 13
+  },
+  "excluded_edges": {
+    "scope": 24
+  },
+  "errors": {},
+  "tracking_limit": 1000,
+  "map_nodes": 12,
+  "steps": [
+    {
+      "step": 1,
+      "url": "https://quotes.toscrape.com/",
+      "depth": 0,
+      "round": 1,
+      "parent": "",
+      "state": "unique"
+    },
+    {
+      "step": 2,
+      "url": "https://quotes.toscrape.com/page/2/",
+      "depth": 1,
+      "round": 1,
+      "parent": "https://quotes.toscrape.com/",
+      "state": "unique"
+    },
+    {
+      "step": 3,
+      "url": "https://quotes.toscrape.com/tag/change/page/1/",
+      "depth": 1,
+      "round": 1,
+      "parent": "https://quotes.toscrape.com/",
+      "state": "unique"
+    },
+    {
+      "step": 4,
+      "url": "https://quotes.toscrape.com/page/3/",
+      "depth": 2,
+      "round": 2,
+      "parent": "https://quotes.toscrape.com/page/2/",
+      "state": "unique"
+    },
+    {
+      "step": 5,
+      "url": "https://quotes.toscrape.com/page/4/",
+      "depth": 3,
+      "round": 2,
+      "parent": "https://quotes.toscrape.com/page/3/",
+      "state": "unique"
+    },
+    {
+      "step": 6,
+      "url": "https://quotes.toscrape.com/page/5/",
+      "depth": 4,
+      "round": 2,
+      "parent": "https://quotes.toscrape.com/page/4/",
+      "state": "unique"
+    },
+    {
+      "step": 7,
+      "url": "https://quotes.toscrape.com/page/6/",
+      "depth": 5,
+      "round": 2,
+      "parent": "https://quotes.toscrape.com/page/5/",
+      "state": "unique"
+    },
+    {
+      "step": 8,
+      "url": "https://quotes.toscrape.com/page/7/",
+      "depth": 6,
+      "round": 2,
+      "parent": "https://quotes.toscrape.com/page/6/",
+      "state": "unique"
+    },
+    {
+      "step": 9,
+      "url": "https://quotes.toscrape.com/page/8/",
+      "depth": 7,
+      "round": 2,
+      "parent": "https://quotes.toscrape.com/page/7/",
+      "state": "unique"
+    },
+    {
+      "step": 10,
+      "url": "https://quotes.toscrape.com/page/9/",
+      "depth": 8,
+      "round": 2,
+      "parent": "https://quotes.toscrape.com/page/8/",
+      "state": "unique"
+    },
+    {
+      "step": 11,
+      "url": "https://quotes.toscrape.com/page/10/",
+      "depth": 9,
+      "round": 2,
+      "parent": "https://quotes.toscrape.com/page/9/",
+      "state": "unique"
+    },
+    {
+      "step": 12,
+      "url": "https://quotes.toscrape.com/tag/authors/page/1/",
+      "depth": 8,
+      "round": 2,
+      "parent": "https://quotes.toscrape.com/page/8/",
+      "state": "unique"
+    }
+  ],
+  "target": {
+    "step": 11,
+    "url": "https://quotes.toscrape.com/page/10/",
+    "depth": 9,
+    "round": 2,
+    "parent": "https://quotes.toscrape.com/page/9/",
+    "state": "unique"
+  }
+}

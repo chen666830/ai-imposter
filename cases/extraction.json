@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-17",
+  "css": ".quote .text",
+  "tools": {
+    "scrapling": "0.5.4",
+    "crawl4ai": "0.9.6",
+    "curl_cffi": "0.17.1"
+  },
+  "results": {
+    "explore": [
+      {
+        "url": "https://quotes.toscrape.com/",
+        "transport": "curl_cffi",
+        "scrapling_items": 10,
+        "markdown_characters": 4217
+      },
+      {
+        "url": "https://quotes.toscrape.com/page/2/",
+        "transport": "curl_cffi",
+        "scrapling_items": 10,
+        "markdown_characters": 6400
+      }
+    ]
+  }
+}

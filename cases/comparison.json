@@ -1,0 +1,26 @@
+{
+  "candidates": 897,
+  "focus": "partner",
+  "results": [
+    {
+      "url": "https://www.synthesia.io/partners/technology-partners",
+      "baseline": 290,
+      "focused": 1
+    },
+    {
+      "url": "https://www.synthesia.io/post/announcing-our-partnership-with-elevenlabs-for-texttospeech-and-voice-api-a17f0",
+      "baseline": 291,
+      "focused": 2
+    },
+    {
+      "url": "https://www.synthesia.io/post/partnering-shutterstock-accelerate-ai-research",
+      "baseline": 292,
+      "focused": 3
+    },
+    {
+      "url": "https://www.synthesia.io/post/synthesia-partners-allied-for-startups-strengthen-europe-innovation-ecosystem",
+      "baseline": 293,
+      "focused": 4
+    }
+  ]
+}

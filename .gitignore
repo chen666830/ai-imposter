@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.DS_Store
+/my-run/
+/site-run/
+/run-*/
+/out/
+
+*.db
+*.sqlite*
+*.jsonl
+*.pem
+*.key
+/shots/
+venv/
