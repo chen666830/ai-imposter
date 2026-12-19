@@ -2,19 +2,32 @@
 
 [中文介绍](README.zh-CN.md) · [Field notes](cases/README.md) · [Optional tools](ENGINES.md) · [Contribute](CONTRIBUTING.md) · [MIT License](LICENSE)
 
-# Deep Crawl
+# Deep Crawl · 深度爬取
 
-**A Python web crawler that shows which links it skipped and why.** Replay the route to any recorded page, prioritize URLs by keyword and save part of your crawl budget for a second pass.
+**12 pages fetched. Zero errors. So where’s page 10?**
 
-## 12 successful visits. Where did page 10 go?
+Deep Crawl is a Python web crawler that records which links it skipped and why. Follow a page back to its source, prioritize URLs by keyword and revisit skipped links with a second pass.
+
+[Download ZIP](https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip) · [Run offline](#demo) · [Market research example](#research)
 
 ![Two real runs with a limit of 12 URLs. Raising the depth limit from eight to nine allowed the crawler to fetch page ten.](assets/page-ten.gif)
+
+<details>
+<summary>See the result without installing anything</summary>
+
+Page 10 was nine clicks from the homepage. The crawler found its link on page 9 but stopped at the eight-click limit. Raising that limit by one replaced a tag page with the missing listing page, keeping the total at 12.
+
+[Compare the two runs](cases/depth.md)
+
+</details>
 
 On Quotes to Scrape we got nine listing pages and three tag pages. The crawler had already found the link to page 10. Its log showed the depth limit had been reached. Getting to that page took nine clicks, and we had allowed eight.
 
 We raised the limit to nine and ran it again. With the same 12 visits, page 10 replaced one tag page. Click node **11** in the [second map](demo/depth-9.html) to trace its path. Download the HTML and open it locally to use the controls.
 
 [Run 1](cases/depth-8.json) · [Run 2](cases/depth-9.json) · [Reproduce the comparison](cases/depth.md)
+
+<a id="demo"></a>
 
 ## Try it offline
 
@@ -31,6 +44,8 @@ Open `my-run/map.html` to replay the crawl. Check `my-run/health.md` for gaps an
 On a public practice site, curl_cffi fetched two pages. Scrapling extracted 20 quotes and Crawl4AI turned the same HTML into two Markdown documents. These three integrations are optional.
 
 [Recorded counts](cases/extraction.json) · [Installation and example](ENGINES.md)
+
+<a id="research"></a>
 
 ## 897 links. Four visits left. Which pages would you open?
 
