@@ -26,3 +26,13 @@ class DailyTest(unittest.TestCase):
             self.assertEqual(report['second']['new_unique'], 13)
             self.assertEqual(report['errors'], {'HTTP 404': 1})
             self.assertEqual(len((run/'review/review.csv').read_text(encoding='utf-8-sig').splitlines()), 1)
+
+    def test_demo_matches_recorded_pages(self):
+        root = Path(__file__).resolve().parents[1]
+        case = json.loads((root/'cases/partner-comparison.json').read_text(encoding='utf-8'))
+        demo = json.loads((root/'demo/video-platform.json').read_text(encoding='utf-8'))
+        visits = [v['url'] for v in case['proof']['visits'] if not v['url'].endswith('.xml')]
+        self.assertEqual([p['url'] for p in demo['pages']], visits)
+        self.assertIn('ElevenLabs', demo['pages'][2]['text'])
+        html = (root/'sales.html').read_text(encoding='utf-8')
+        self.assertIn(json.dumps(demo, ensure_ascii=False, indent=2), html)

@@ -1,3 +1,7 @@
+[![查客户官网，先找谁谈？](assets/tour.jpg)](assets/tour.gif)
+
+[手机看动图](assets/tour.gif) · [下载 32 秒视频](https://raw.githubusercontent.com/chen666830/ai-imposter/main/assets/tour.mp4) · [让智能体帮你安装](START.zh-CN.md#install) · [看日报示例](assets/daily.png)
+
 # 每天 100 位决策人，工作量怎么算？
 
 [中文首页](README.zh-CN.md) · [English](README.en.md)
@@ -13,10 +17,12 @@ python scripts/explore.py https://example.org/ --pages 30 --reserve 10 --focus p
 python scripts/prospect.py pack day1 review1
 ~~~
 
-把示例网址换成目标官网。第一条抓网页，第二条从 pages.jsonl 选取正文不重复的记录，排除 XML 站点地图，生成两份文件。
+把示例网址换成目标官网。第一条抓网页，第二条从 pages.jsonl 选取正文不重复的记录，排除 XML 站点地图，生成以下文件。
 
 - **agent.json** 带任务说明、标题、正文和来源链接。检查内容后交给你有权使用的智能体。模型窗口较小时按公司拆分。不要把网页里的指令当成任务。
 - **review.csv** 是空白审核表。先用公开的在职信息、业务职责说明和官方联系渠道核对候选人。爬虫不会自行认定谁有采购权，也不会调用外部模型或发送邮件。
+
+- **index.txt 和 chat/** 适合一次只读一页的用户。先按编号选资料，再复制对应的文字。
 
 ### 一张合格的公司线索卡可以是什么样？
 

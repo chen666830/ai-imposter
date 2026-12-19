@@ -6,7 +6,12 @@
 
 目的很简单。剩 4 个名额，先看哪些页面才有机会找到合作公告？
 
-## 联网时发生了什么
+## 两组实测分别回答什么问题？
+
+- **实际点开了什么？** [两次独立联网记录](partner-comparison.json)各用了 6 次访问。扣掉首页和网站地图，默认排序访问了德语博客和分类网址，其中一个返回 404。优先查 `partner` 的那次，4 页都与合作有关。
+- **同一条公告排名变了多少？** 用下面这次采集保存的 897 条链接做离线复算，只切换关键词加分，语音 API 公告从第 291 位升到第 2 位。离线排名和实际访问次数分别计算。
+
+## 带关键词的那次采集
 
 1. 入口是 [Synthesia 首页](https://www.synthesia.io/)，关键词从一开始就设为 `partner`。第一轮处理了首页和[站点地图](https://www.synthesia.io/sitemap.xml)，留下 897 条待查链接。
 2. 其中 7 条网址含有 `partner`。第二轮实际打开的前 4 条都来自站点地图，得到 4 份不同的非空文本。点击[首页表格](../README.md)里的链接可查原文。
@@ -26,13 +31,13 @@ python scripts/explore.py https://www.synthesia.io/ --pages 6 --reserve 4 --fano
 
 [核对四条记录](comparison.json) · [返回演示](../demo/map.html)
 
-本次只做了一次联网采集。排名不代表节省的访问次数、耗时或全站覆盖率，也不能推断其他站点的表现。
+这份排名快照只取自带关键词的那次采集。排名不代表节省的访问次数、耗时或全站覆盖率，也不能推断其他站点的表现。
 
 ## Reproduction
 
-The live crawl used the focus word from the outset. It processed the homepage, sitemap and four result pages. We froze the 897 candidates remaining after the first two visits. The snapshot stores paths, depths, link hints and the four observed result paths. Author slugs and the homepage query were masked without changing scores.
+The [two recorded crawls](partner-comparison.json) each attempted six URLs. The ranking snapshot below comes from the run with the focus word enabled from the outset. It processed the homepage, sitemap and four result pages. We froze the 897 candidates remaining after the first two visits. The snapshot stores paths, depths, link hints and the four observed result paths. Author slugs and the homepage query were masked without changing scores.
 
-To compare ranks, the replay toggles the 60-point URL substring bonus on this fixed set, preserving discovery order for ties at the same depth. That original order may already reflect the focus setting. The baseline is an offline ranking only. The figures measure neither speed nor full-site coverage.
+To compare ranks, the replay toggles the 60-point URL substring bonus on this fixed set, preserving discovery order for ties at the same depth. That original order may already reflect the focus setting. The rank without the bonus is an offline calculation. The separate control crawl records actual visits. The figures measure neither speed nor full-site coverage.
 
 Run from the repository root with Python 3.10+.
 

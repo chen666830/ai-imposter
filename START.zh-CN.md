@@ -1,12 +1,14 @@
 [![查客户官网，先找谁谈？](assets/tour.jpg)](https://raw.githubusercontent.com/chen666830/ai-imposter/main/assets/tour.mp4)
 
-[▶ 32 秒演示](https://raw.githubusercontent.com/chen666830/ai-imposter/main/assets/tour.mp4) · [动图](assets/tour.gif) · [六步拓客与五期计划](README.md) · [下载 ZIP](https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip)
+[下载 32 秒视频](https://raw.githubusercontent.com/chen666830/ai-imposter/main/assets/tour.mp4) · [▶ 手机看动图](assets/tour.gif) · [六步拓客与五期计划](README.md) · [下载 ZIP](https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip)
 
 # 从选行业到拿到第一张跟进表
 
 <a id="industry"></a>
 
 ## 先想清楚，你卖什么，谁会用得上？
+
+比如，你卖的是多语种配音。找视频制作平台，优先看它接过哪家配音服务。找短剧发行商，优先看它在哪些市场上线过译制剧。**同一个产品，换个行业，就要换一条找客户的线索。**
 
 | 想找的客户 | 你卖什么 | 官网先查哪个词 | 第一件值得问的事 |
 | --- | --- | --- | --- |
@@ -15,6 +17,8 @@
 | 跨境电商代运营公司 | 批量制作商品视频 | case | 每款新品要做几个市场版本？ |
 | 企业培训平台 | 课程视频制作 | training | 课程更新后哪些视频要重做？ |
 | 工业设备厂商 | 多语种演示视频 | distributor | 海外经销商有没有当地语言的安装视频？ |
+
+[先让智能体安装，跑通示例](#install) · [我只用手机](#mobile)
 
 如果还没有公司名单，先把这段发给能联网的智能体。已有官网就跳过。
 
@@ -42,11 +46,14 @@
 先检查代码和 Python 版本。用 Python 3.10 或更新版本运行 python quickstart.py，必要时用 python3。
 不用管理员权限，不装可选库，不覆盖旧文件。没有下载、运行权限或缺少 Python 时告诉我卡在哪。
 看到 PASS 后，检查 run-check- 开头的新目录。告诉我两轮各新增多少正文、哪些链接失败了。
-打开 demo-daily.html 看模拟日报，再打开项目里的 sales.html，导入本次 review/agent.json。
+打开新目录的 demo-daily.html 看模拟日报，再打开项目里的 sales.html。
+请读 demo/video-platform.json，挑一条与配音最相关的公告，附原网址和一句开场白。
 如果不能操作浏览器，给我文件位置。逐项报告实际结果，不发邮件，不上传我的文件。
 ~~~
 
 自检用模拟站。第一轮 8 份正文，第二轮新增 13 份，另有 1 份重复、1 次 404。模拟日报另用 4 行虚构数据验证计数。真正的人员审核表 `review/review.csv` 仍是空表。
+
+**想看演示里的公司？** 打开 `sales.html`，它自带[5 页公开资料的中文摘要](demo/video-platform.json)，默认选中第 3 页。你也可以点“导入爬虫的 agent.json”，选择 `demo/video-platform.json` 再手动选第 3 页。用模拟站测试批量导入时选 `run-check-…/review/agent.json`，应显示 21 页。
 
 ### 第二句，查自己的目标公司
 
@@ -137,7 +144,7 @@
 
 下载项目后解压，找到 `sales.html`，用浏览器打开。如果单独下载看到的是代码，请将文件保存为 sales.html 后再打开。GitHub 的代码预览不会运行工具。
 
-1. 打开就能看到 Synthesia 的案例。先改“我卖什么”，试试“复制给 AI”。生成的是一段带出处的提问，复制到你自己的 AI 对话框后才能生成邮件。
+1. 打开就能看到 Synthesia 的 5 页资料。先改“我卖什么”，试试“复制给 AI”。生成的是一段带出处的提问，复制到你自己的 AI 对话框后才能生成邮件。
 2. 用自己的资料时，选择爬虫生成的 `agent.json`。每页默认显示前 2400 字，可以自己替换成相关段落。每个文件最大 25 MB。
 3. 在“下一步跟进”里写备注，再点“导出跟进表 CSV”。每个网页一行。同一家公司可能有多行。关闭、重新导入或切换到示例前先导出。
 
@@ -189,4 +196,13 @@ python scripts/prospect.py count review1/review.csv --day 2026-12-20 --html revi
 
 ## 验证范围
 
-已测试本地 Python 自检、浏览器切换行业、导入资料、生成提示词、导出跟进表和模拟日报。智能体通过文件或文字协作。Agnes Code、WorkBuddy、Muse 和豆包的模板尚未逐一登录实测。只提供有权分享的资料。
+2026 年 12 月 20 日，从 GitHub 重新下载压缩包后做了这些检查。
+
+| 检查项 | 检查结果 |
+| --- | --- |
+| 安装自检 | Python 3.12 和 WorkBuddy Linux 安装包随附的 Python 3.13.12 都能运行 `quickstart.py`。 |
+| 采集组件 | 装齐三个可选组件后，25 项测试通过。联网访问练习站 2 页，拿到 20 条名言和 2 份 Markdown 文档。 |
+| 浏览器 | 用 Chromium 模拟 360 像素宽的手机，测试 5 类行业、21 页模拟数据和 5 页官网资料。导出的 CSV 中，原文链接和备注都在。 |
+| 智能体 | 通过文件和文字传递资料。上面四款产品的账号登录与对话流程仍待分别验证。运行 WorkBuddy 随附的 Python 只检查了脚本兼容性。 |
+
+交给第三方工具前，请确认资料可以分享。

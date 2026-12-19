@@ -27,17 +27,6 @@ The [ElevenLabs announcement](https://www.synthesia.io/post/announcing-our-partn
 
 [Watch the 32-second walkthrough in Chinese](https://raw.githubusercontent.com/chen666830/ai-imposter/main/assets/tour.mp4)
 
-## Use the tools you already have
-
-Open [sales.html](sales.html) locally after downloading the project. Try the built-in example or import agent.json, edit notes, export CSV and copy a prompt for your AI assistant. The Chinese interface runs locally without a sign-in.
-
-- **Agnes Code** — ask it to run `python quickstart.py` with terminal access. Open the sample daily report and import the generated JSON into sales.html.
-- **WorkBuddy or Muse** — share the approved research folder when file access is available.
-- **Doubao** — paste a numbered snippet from `chat/` with its URL.
-- **Python** — run the crawler and export the same evidence as plain text and structured JSON.
-
-The handoff uses files or pasted text. [See the workflow and verification scope](START.zh-CN.md).
-
 ## How it works
 
 1. Pass multiple authorized company URLs. By default, Deep Crawl rotates among hosts, attempts up to 40 URLs in total and 30 per host, and reserves 13 attempts for a second pass. Default depth limits are two hops on the first pass and eight overall.
@@ -57,6 +46,17 @@ Run `python scripts/prospect.py count review1/review.csv --day 2026-12-20 --html
 | 5 · Team workflows | Planned. CRM handoff, replies and meeting outcomes. |
 
 No release dates are promised. The private decision-maker research method stays private.
+
+## Use the tools you already have
+
+Open [sales.html](sales.html) locally after downloading the project. Try the built-in five-page example (Chinese summaries with sources) or import agent.json, edit notes, export CSV and copy a prompt for your AI assistant. The Chinese interface runs locally without a sign-in.
+
+- **Agnes Code** — ask it to run `python quickstart.py` with terminal access. Open the sample daily report and import the generated JSON into sales.html.
+- **WorkBuddy or Muse** — share the approved research folder when file access is available.
+- **Doubao** — paste a numbered snippet from `chat/` with its URL.
+- **Python** — run the crawler and export the same evidence as plain text and structured JSON.
+
+The handoff uses files or pasted text. [See the workflow and verification scope](START.zh-CN.md).
 
 ## How can 12 successful visits miss page 10?
 
@@ -99,7 +99,7 @@ The homepage and sitemap took two visits. That left 897 candidate URLs and four 
 | [Shutterstock](https://www.synthesia.io/post/partnering-shutterstock-accelerate-ai-research) | AI research | 292 → **3** |
 | [Allied For Startups](https://www.synthesia.io/post/synthesia-partners-allied-for-startups-strengthen-europe-innovation-ecosystem) | European startup ecosystem | 293 → **4** |
 
-The live run used `partner` from the start. We replayed the same 897 candidates offline with the keyword bonus disabled to calculate the comparison ranks. Each of the two live runs processed six URLs. [How to reproduce it](cases/README.md#reproduction)
+The snapshot comes from the run that used `partner` from the start. We replayed the same 897 candidates offline with the keyword bonus disabled to calculate the comparison ranks. Each of the two live runs processed six URLs. [How to reproduce it](cases/README.md#reproduction)
 
 ## Try the replay offline
 

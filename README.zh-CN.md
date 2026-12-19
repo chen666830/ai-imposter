@@ -1,6 +1,6 @@
 [![深度爬取｜查客户官网，先找谁谈？](assets/tour.jpg)](https://raw.githubusercontent.com/chen666830/ai-imposter/main/assets/tour.mp4)
 
-[▶ 看 32 秒演示](https://raw.githubusercontent.com/chen666830/ai-imposter/main/assets/tour.mp4) · [手机看动图](assets/tour.gif) · [上手教程](START.zh-CN.md) · [下载源码](https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip) · [English](README.en.md) · [MIT](LICENSE)
+[下载 32 秒视频](https://raw.githubusercontent.com/chen666830/ai-imposter/main/assets/tour.mp4) · [▶ 手机看动图](assets/tour.gif) · [上手教程](START.zh-CN.md) · [下载源码](https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip) · [English](README.en.md) · [MIT](LICENSE)
 
 # 深度爬取｜查客户官网，找到第一封开发信的切入点
 
@@ -29,16 +29,18 @@
 
 ### ① 智能爬取，先看最可能有用的页面
 
-把你要找的内容告诉爬虫。比如查合作公告用 `partner`，看价格用 `pricing`。它会根据网址里的词、翻页标记和网站地图给链接排队。多家官网轮流查，每家先看得分高的页面。
+很多官网一打开，最先看到的都是导航栏、登录和帮助。要找合作公告，就让爬虫优先查网址里带 `partner` 的链接。它会给普通导航链接降分，碰到“下一页”会优先跟进去。给它多家公司时，各家轮流查，同一家先看得分高的页面。
 
 <details>
 <summary>点开看每条链接怎么算分</summary>
 
-命中你的关键词加 60 分，分页或网站地图等加 50 分，团队、新闻等加 30 分，登录、购物车等减 100 分。其他加分线索包括页面标注的下一页和网站地图。
+先看[页面位置和标记](scripts/public_web.py)。例如，普通导航链接初始分为 −25，标为“下一页”的链接可拿到 90 分。再看[网址里的文字](scripts/frontier.py)。命中你的关键词加 60 分，分页或网站地图等加 50 分，团队、新闻等加 30 分，登录、购物车等减 100 分。
+
+这一步靠规则排序，基础版无需调用大模型。AI 读正文、判断是否值得跟进，放在第 4 步。
 
 </details>
 
-这套规则可以[直接查看](scripts/frontier.py)。在上面的案例里，语音合作公告从第 291 位排到第 2 位。网址里没有相关字样时，还得读正文确认。
+把上面 897 条链接放在一起[复算](cases/comparison.json)，语音合作公告从第 291 位排到第 2 位。网址里没有相关字样时，还得读正文确认。
 
 ### ② 深度探索，跟着链接走到里面去
 
@@ -51,6 +53,8 @@
 第一轮每页默认先跟 4 条链接，其余候选记在 `first.json`。默认留出 13 次访问给第二轮。它会把暂时搁下的链接重新排序，也会顺着新发现的路径走。首轮没用完的次数可以接着用。
 
 **内置练习里，第一轮拿到 8 份正文，第二轮多拿到 13 份。** 第二轮查了首轮留下的 7 条链接，又查了 8 条新路径。去掉 1 份重复、记下 1 个失效网址，最终得到 21 份不同的正文。
+
+**怎么知道还漏了什么？** Synthesia 那次找到了 4 份合作资料，仍有 898 条候选链接没访问。因为点进新页面，又发现了更多链接。
 
 打开 `health.md` 看两轮差别。还有缺口就查 `gaps.jsonl`。标着 `depth` 就考虑加深，`budget` 就考虑增加总页数，`per_host` 就检查单站上限。404 在失败记录里单列。报告只覆盖已发现并记录的网址。
 
@@ -65,6 +69,8 @@
 | 先找谁？ | 建议从技术合作团队问起，确认谁负责评估新语种。 |
 | 还缺什么？ | 谁能决定供应商、近期有没有新需求，都需要核实。 |
 
+**跟着视频试一次。** [解压项目](https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip)后打开 `sales.html`，默认选中第 3 页配音公告。点“复制给 AI”，再粘贴进你自己的对话框。也可以把[这 5 页的中文摘要和原文链接](demo/video-platform.json)一起交给智能体。
+
 ### ⑤ 拓客审核，分清公司线索和决策人
 
 **这条公告能记 1 家值得跟进的公司，核实的决策人仍是 0 位。** 在 `sales.html` 里写下一步、导出跟进表，留给销售去问。找到具体人后，再填 `review.csv`，每人一行。
@@ -73,7 +79,7 @@
 
 ### ⑥ 每日统计，今天离 100 人还差多少？
 
-我的日目标是核实 100 位决策人。**在审核表所在文件夹打开 `daily.html`**，就能看到当天进度。自检版叫 `demo-daily.html`。这张示例日报用了 4 行模拟数据。
+我的日目标是核实 100 位决策人。**运行统计后，在审核表所在文件夹打开 `daily.html`**，就能看到当天进度。自检版叫 `demo-daily.html`。这张示例日报用了 4 行模拟数据。
 
 ![模拟日报，新增 2 人，待核 1 条，重复 1 条，离 100 人还差 98 人](assets/daily.png)
 
@@ -143,6 +149,16 @@ Deep Crawl 自己负责[安排先后顺序](scripts/frontier.py)、[沿链接继
 - **Python** 适合自己调参数、跑批次。
 
 [让智能体帮我安装](START.zh-CN.md#install) · [手机直接试](START.zh-CN.md#mobile) · [查看验证范围](START.zh-CN.md#checks)
+
+### 复制这段话，让智能体帮你装好、跑一遍
+
+~~~text
+请在新文件夹下载并解压 https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip
+先检查代码，用 Python 3.10 或以上版本在项目目录运行 python quickstart.py。
+如果看到 PASS，请打开 run-check- 开头的新目录里的 demo-daily.html 和项目里的 sales.html。
+再读 demo/video-platform.json，选出与配音业务最有关的一页，给我原文链接、建议联系的团队和一句开场白。
+不能运行或打开文件时，告诉我卡在哪一步。不要上传文件、发送消息或替我审核人员。
+~~~
 
 ## 12 页都抓成功了，怎么还漏了第 10 页？
 
