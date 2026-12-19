@@ -1,117 +1,108 @@
 ![深度爬取 · Deep Crawl · by lesbella chen](assets/cover.jpg)
 
-[English](README.md) · [实测数据](cases/README.md) · [使用说明](usage.zh-CN.md) · [MIT 许可证](LICENSE)
+[English](README.md) · [下载源码](https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip) · [使用说明](usage.zh-CN.md) · [MIT 许可证](LICENSE)
 
-# 深度爬取 · Deep Crawl
+# 深度爬取 Deep Crawl
 
-**抓了 12 页，零报错。为什么偏偏漏了第 10 页？**
+**给它一个网站，告诉它你想找什么。它会优先抓取相关页面，把正文和原文链接整理好，再列出哪些链接没抓、为什么。**
 
-给这个 Python 爬虫一个网址和关键词，它会优先查相关链接。哪条链接跳过了、为什么没抓、从哪一页能找到它，都能在抓取记录里回看。
+深度爬取是一款开源的 Python 网页爬虫，适合做竞品调研、收集行业资料，或给 AI 准备带出处的网页内容。
 
-[下载源码 ZIP](https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip) · [离线试跑](#demo) · [看竞品调研案例](#research)
+举个例子。你想知道视频生成公司 Synthesia 和谁合作过。官网上有产品、教程、新闻和客户案例，靠自己一篇篇翻，得看到什么时候？
 
-![两次实测，深度上限从 8 步调到 9 步后找回第 10 页。](assets/page-ten.gif)
+我们把官网地址交给深度爬取，关键词填了 `partner`（合作伙伴）。读完首页和网站地图后，还有 **897 条链接**。我们只让它再打开 **4 页**，就拿到了技术合作页面，以及跟 ElevenLabs、Shutterstock 和 Allied For Startups 有关的三篇合作公告。
 
-<details>
-<summary>手机上点这里看结果 · 同样抓 12 页，改一个设置就找到了第 10 页</summary>
+## 和按顺序抓网页有什么不同？
 
-从首页出发，点 9 次「下一页」才能到第 10 页。第一次最多走 8 步，爬虫在第 9 页发现了链接，却没继续。把上限改成 9 步，第二次抓到 10 个列表页和 2 个标签页。
+- **先抓你关心的。** 你可以限制最多抓多少页。网址中带有关键词的链接会优先排到前面，分页和目录链接也会影响顺序。
+- **顺着链接往下找。** 从首页到新闻列表，再从列表翻到下一页。你可以在地图上点开一篇文章，看爬虫是怎么一路找到它的。
+- **第一遍没抓完，还能接着抓。** 比如一共允许访问 30 页，可以留 10 页给第二轮。两轮结束后，哪些链接还没访问，是因为层数太深，还是页数用完了，都有记录。
 
-[对照两次抓取记录](cases/depth.md)
+## 集成了哪些工具？
 
-</details>
+深度爬取自己负责决定访问顺序、记录路径、识别重复正文和安排第二轮抓取。读取和整理网页时，你还可以按需启用三个开源工具。
 
-在 Quotes to Scrape 练习站，我们想抓前 10 页。爬虫返回了 12 页，没有一次报错。可一看结果，里面只有前 9 页，另外 3 页是标签页。
+| 工具 | 它帮你做什么 |
+| --- | --- |
+| [curl_cffi](https://github.com/lexiforest/curl_cffi) | 获取网页，供后面的工具读取。 |
+| [Scrapling](https://github.com/D4Vinci/Scrapling) | 从网页里逐条提取你指定的内容，比如每条商品名或每篇文章的标题。 |
+| [Crawl4AI](https://github.com/unclecode/crawl4ai) | 清理网页，把正文整理成保留标题和链接的 Markdown 文档，方便交给 AI 阅读。 |
 
-**第 10 页的链接早就找到了。** 它就在第 9 页底下。从首页点过去要走 9 步，而我们只允许走 8 步。爬虫把这个原因记了下来。
+我们拿一个名言网站做过测试。curl_cffi 读取了两页，Scrapling 从中提取了 **20 条名言**，Crawl4AI 同时生成了 **2 份文档**。两个工具用的是同一份网页内容，不用再下载一次。
 
-手动把上限从 8 步调到 9 步，重跑一次。还是只抓 12 页，这次少抓了一个标签页，拿到了第 10 页。
+[查看实测记录](cases/extraction.json) · [安装和使用这三个工具](ENGINES.md)
 
-| 同一网站，两次实测 | 抓到的内容 | 第 10 页 |
-|---|---|---|
-| [最多走 8 步](cases/depth-8.json) | 9 个列表页、3 个标签页 | 超出深度上限 |
-| [最多走 9 步](cases/depth-9.json) | 10 个列表页、2 个标签页 | 第 11 次访问时抓到 |
+## 抓取全都成功了，怎么还会漏页？
 
-想知道它从哪儿找来的？打开 [9 步地图](demo/depth-9.html)，点编号 **11**，从首页到第 10 页的整条路都会亮起来。地图上的编号表示访问顺序。
+![两次抓取对比，深度从 8 步调到 9 步后，找到了第 10 页](assets/page-ten.gif)
 
-<a id="demo"></a>
+在 Quotes to Scrape 练习站，我们想收集前 10 页的名言。第一次成功访问了 12 个页面，一次也没报错。仔细一看，其中 3 个是标签页，名言列表只抓到了第 9 页。
 
-## 一条命令，离线试跑
+查了抓取记录才发现，**爬虫已经在第 9 页看到了“下一页”，但我们只允许它从首页往下走 8 步。** 首页算第 1 页，走 8 步正好到第 9 页。
 
-在项目根目录运行，需要 Python 3.10 或更高版本。离线示例不用联网、安装额外依赖或申请 API 密钥。
+我们把深度上限从 8 步调到 9 步，重新跑了一次。
 
-~~~sh
-python scripts/explore.py --demo --out my-run
-~~~
+| 同样访问 12 页 | 名言列表 | 标签页 |
+| --- | --- | --- |
+| [最多走 8 步](cases/depth-8.json) | 第 1 至 9 页 | 3 页 |
+| [最多走 9 步](cases/depth-9.json) | 第 1 至 10 页 | 2 页 |
 
-打开 `my-run/map.html` 看回放，打开 `my-run/health.md` 查结果。示例专门设置了一个失效链接和一页重复内容。再次运行时请换个输出目录。仓库里的 HTML 示例需下载后用浏览器打开。
-
-## 同一个页面，可以直接拿到两种结果
-
-想逐条筛选，拿走清单。想送给 AI 阅读，拿走整页 Markdown 文档。两个解析器共用同一份 HTML，网页只需取一次。
-
-| 工具 | 分工 | 练习站实测 |
-|---|---|---|
-| curl_cffi | 读取公开网页 | 2 个列表页 |
-| Scrapling | 按你指定的区域拆分条目 | 每页 10 条，共 20 条 |
-| Crawl4AI | 清理网页并生成 Markdown | 每页一份，保留标题和链接 |
-
-[看实测记录](cases/extraction.json) · [安装可选组件](ENGINES.md)
+[查看复现步骤](cases/depth.md) · [查看第二次抓取的路线图](demo/depth-9.html)（下载后用浏览器打开，点第 11 个节点）
 
 <a id="research"></a>
 
-## 做竞品调研，897 条链接先看哪几条？
+## 回到前面的例子，897 条链接是怎么选出这 4 条的？
 
-我们想查视频生成公司 Synthesia 跟谁合作过。官网首页和站点地图看完，还有 897 条链接等着查。只再看 4 页，怎么选？
+下表列出了我们实际打开的页面。点公司名就能核对官网原文。最后一列比较的是同一批链接在两种设置下的排位。
 
-把关键词设为 `partner`，技术合作页排到了第一，接着打开的三页全是合作公告。
-
-| 官网原文 | 里面讲了什么 | 关闭加分 → 开启加分 |
+| 官网原文 | 这页讲了什么 | 不设关键词 → 设为 `partner` |
 |---|---|---:|
 | [技术合作页](https://www.synthesia.io/partners/technology-partners) | 应用集成与 API 文档 | 290 → **1** |
 | [ElevenLabs](https://www.synthesia.io/post/announcing-our-partnership-with-elevenlabs-for-texttospeech-and-voice-api-a17f0) | 语音合成及语音 API | 291 → **2** |
 | [Shutterstock](https://www.synthesia.io/post/partnering-shutterstock-accelerate-ai-research) | 共同推进 AI 研究 | 292 → **3** |
 | [Allied For Startups](https://www.synthesia.io/post/synthesia-partners-allied-for-startups-strengthen-europe-innovation-ecosystem) | 支持欧洲创新与创业 | 293 → **4** |
 
-要做语音产品，我会先读 ElevenLabs 那篇，看看双方怎么合作。要把自己的产品接进 Synthesia，我会直接看第一条。
+这次联网一共访问了 6 个网址，包括首页和网站地图。为了弄清关键词有没有用，我们又把保存下来的 897 条链接在本地重新排了一次。这次去掉了关键词，技术合作页就从第 1 位退到了第 290 位。表里的内容摘要由我们阅读原文后整理。
 
-**第 290 位怎么来的？** 我们固定首轮留下的 897 条链接，关掉关键词加分，重新算了一次顺序。第 290 位是离线对照的结果。实际联网时，从一开始就设了关键词，第二轮只打开了 4 页。表中的合作内容是读完原文后另写的摘要。[查看复现方法](cases/README.md)
+[查看测试方法](cases/README.md) · [下载源码后打开排序演示](demo/map.html)
 
-## 自己试一下
+<a id="demo"></a>
 
-下载并解压项目，打开 [demo/map.html](demo/map.html)，切换「不加关键词」和「加入 partner」。排序可以离线看，打开官网原文需要联网。
+## 怎么试？
 
-也可以在项目目录用 Python 3.10 或以上版本复算。复算和基础爬取只用标准库，无需 API 密钥。
+[下载项目压缩包](https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip)，解压后在项目文件夹打开终端。基础功能只需要 Python 3.10 或更高版本，不需要 API 密钥，也不用先安装上面三个工具。
+
+**先跑一个离线示例。** 这个模拟网站特意放了一条失效链接和一页重复内容，方便你看报告里怎样记录它们。
 
 ~~~sh
-python scripts/replay.py
+python scripts/explore.py --demo --out my-run
 ~~~
 
-## 换成你关心的网站
+打开 `my-run/map.html` 看抓取路线，打开 `my-run/health.md` 看结果。想复算前面 897 条链接的排名，运行 `python scripts/replay.py`。
 
-把示例网址换成你获准访问的公开网站。想查价格可以试试 `pricing`，想找案例可以试试 `case`。如果网址不带这个词，相关页面也可能排在后面。
+**再换成你有权抓取的公开网站。** 把下面的网址换成目标网站。找价格页可以用 `pricing`，找合作信息可以用 `partner`。
 
 ~~~sh
 python scripts/explore.py https://example.org/ --focus pricing --pages 30 --reserve 10 --out site-run
 ~~~
 
-- 打开 `site-run/map.html`，点一下页面，看它从哪里找到。地图显示前 500 个访问记录。
-- 打开 `site-run/pages.jsonl`，查看原网址、正文和重复记录。
-- 想找的页面没出现？在 `gaps.jsonl` 查已发现却没访问的链接，在 `health.md` 看原因。每次运行请换一个新目录。
+每次运行请使用新的输出文件夹。在 `site-run` 里，你可以按需要打开这些文件。
 
-## 里面是怎么做的？
+| 想看什么 | 打开哪个文件 |
+| --- | --- |
+| 网页正文、原网址和重复记录 | `pages.jsonl` |
+| 从哪一页点进来的 | `map.html`，显示前 500 条访问记录 |
+| 哪些链接没访问，为什么 | `gaps.jsonl` |
+| 总共抓了多少，有哪些错误 | `health.md` |
 
-| 要解决的问题 | 做法 |
-|---|---|
-| 首页链接太多 | [frontier.py](scripts/frontier.py) 用 Python 的 heapq 排序。分页、目录和网址里的关键词都会影响顺序。 |
-| 第一遍没来得及看 | [explore.py](scripts/explore.py) 记录跳过的链接，给第二轮留名额，用 hashlib 标出重复正文。 |
-| 点开网页，读出内容 | [public_web.py](scripts/public_web.py) 用 urllib 和 html.parser 读取公开网页、提取文字与链接。 |
-| 想核实来路 | [trail_view.py](scripts/trail_view.py) 把访问路径写成能在浏览器里回放的地图。 |
+## 能力范围
 
-查漏只覆盖已经发现并记录的链接，不能据此判断全站还有多少页。社区版只抓取公开静态页面，按网址中的字词排序。它不做语义判断，不登录网站，也不运行网页里的 JavaScript。抓取范围、页数、深度和站点规则都会影响结果。
+社区版抓取公开的静态网页，遵守网站的 robots.txt 规则。它不会登录，也不执行网页里的 JavaScript。需要滚动或点击才加载的内容可能抓不到。
 
-[完整参数和限制](usage.zh-CN.md) · [参与改进](CONTRIBUTING.md) · [反馈漏页](.github/ISSUE_TEMPLATE/missing-page.md)
+关键词匹配的是网址里的文字。如果价格页的网址只有一串数字，输入 `pricing` 就未必能让它排到前面。查漏报告也只能解释已经发现并记录的链接，无法证明整个网站都抓全了。
 
-如果它帮你找回了漏掉的页面，点一下右上角的 Star，方便下次再用。
+[完整参数](usage.zh-CN.md) · [查看排序代码](scripts/frontier.py) · [参与改进](CONTRIBUTING.md) · [提交漏页案例](https://github.com/chen666830/ai-imposter/issues/new?template=missing-page.md)
+
+如果这个项目帮你找到了原来漏掉的页面，欢迎点个 ⭐ Star。
 
 作者 **lesbella chen**
