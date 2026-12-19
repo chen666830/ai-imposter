@@ -27,6 +27,8 @@ The [ElevenLabs announcement](https://www.synthesia.io/post/announcing-our-partn
 
 ## Use the tools you already have
 
+Open [sales.html](sales.html) locally after downloading the project. Try the built-in example or import agent.json, edit notes, export CSV and copy a prompt for your AI assistant. The Chinese interface runs locally without a sign-in.
+
 - **Doubao or another chat assistant** — pick a page in `index.txt` and paste its numbered text files from `chat/`. Each part includes the source URL.
 - **WorkBuddy or Agnes Code** — give your desktop assistant access to the research folder and ask it to draft a follow-up table. [Example prompts in Chinese](START.zh-CN.md)
 - **Python** — run the crawler and export the same evidence as plain text and structured JSON.

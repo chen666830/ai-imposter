@@ -12,6 +12,8 @@
 
 **选一个你顺手的用法**
 
+[下载免登录的跟进表工具](https://raw.githubusercontent.com/chen666830/ai-imposter/main/sales.html) · [打开方式](START.zh-CN.md#local)
+
 | 你在用什么 | 从哪里开始 |
 | --- | --- |
 | 手机上的豆包 | [复制一段现成资料，试写第一封开发信](START.zh-CN.md#mobile) |
