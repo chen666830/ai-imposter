@@ -86,6 +86,23 @@ def audit(path, day, history=None, goal=100):
     return {'date':day.isoformat(),'goal':goal,'accepted':n,'remaining':max(0,goal-n),
             'repeat':stats['repeat'],'pending':stats['pending'],'other_date_or_missing':stats['other_date_or_missing']}
 
+def daily_html(r, history=False):
+    labels = [('accepted','新增通过'), ('pending','当天待核'), ('repeat','重复记录'),
+              ('remaining','还差人数'), ('other_date_or_missing','其他日期或缺日期')]
+    cells = ''.join(f'<section>{label}<b>{r[key]}</b></section>' for key,label in labels)
+    scope = '已对照历史表' if history else '仅当天去重'
+    return f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>深度爬取 · 拓客日报</title>
+<style>body{{background:#071426;color:#eaf5ff;font:17px/1.55 system-ui;margin:7% auto;padding:0 5%;max-width:860px}}
+small,b{{color:#62efca}}h1{{font-size:32px}}main{{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px}}
+section{{padding:16px;background:#11253c;border-radius:14px}}b{{display:block;font-size:38px}}p{{color:#bdd1df}}
+progress{{width:100%;accent-color:#62efca}}</style>
+<small>DEEP CRAWL　 /　 {r['date']}</small><h1>拓客日报</h1>
+今日新增 {r['accepted']} 人，共需核实 {r['goal']} 人
+<progress value="{r['accepted']}" max="{r['goal']}"></progress>
+<main>{cells}</main><p>{scope} · 按人员编号去重</p>
+<p>只统计人工确认且资料齐全的记录。新增通过人数不代表已联系或收到回复。</p></html>"""
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest='action',required=True)
@@ -96,6 +113,7 @@ def main():
     count.add_argument('csv',type=Path)
     count.add_argument('--day',type=date.fromisoformat,required=True)
     count.add_argument('--history',type=Path)
+    count.add_argument('--html',type=Path,help='save a new local daily summary')
     a=p.parse_args()
     if a.action=='pack':
         result=packet(a.folder,a.out)
@@ -103,6 +121,9 @@ def main():
         if a.history and a.history.resolve()==a.csv.resolve():
             p.error('Use a separate history file')
         result=audit(a.csv,a.day,a.history)
+        if a.html:
+            with a.html.open('x',encoding='utf-8') as f:
+                f.write(daily_html(result, bool(a.history)))
     print(json.dumps(result,ensure_ascii=False))
 
 if __name__=='__main__':

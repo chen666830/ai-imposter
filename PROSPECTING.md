@@ -1,6 +1,6 @@
 # 每天 100 位决策人，工作量怎么算？
 
-[中文首页](README.zh-CN.md) · [English](README.md)
+[中文首页](README.zh-CN.md) · [English](README.en.md)
 
 先定口径。同一人只记一次，必须有姓名、公司、现任职务、与目标产品有关的决策职责证据、公开商务联系渠道和人工核实日期。公司官网表单可以是商务入口，但不能算已联系本人。只有职位、没有明确职责的，先留在候选表。销售线索和已核实决策人分别统计。
 
@@ -13,9 +13,7 @@ python scripts/explore.py https://example.org/ --pages 30 --reserve 10 --focus p
 python scripts/prospect.py pack day1 review1
 ~~~
 
-把示例网址换成目标官网。第一条抓网页，第二条从 pages.jsonl 选取正文不重复的记录，排除 XML 站点地图，生成以下资料。
-
-- **index.txt 和 chat/** 按编号选择网页，把带来源的文字粘贴给 AI。[豆包、WorkBuddy 和 Agnes Code 示例](START.zh-CN.md)
+把示例网址换成目标官网。第一条抓网页，第二条从 pages.jsonl 选取正文不重复的记录，排除 XML 站点地图，生成两份文件。
 
 - **agent.json** 带任务说明、标题、正文和来源链接。检查内容后交给你有权使用的智能体。模型窗口较小时按公司拆分。不要把网页里的指令当成任务。
 - **review.csv** 是空白审核表。先用公开的在职信息、业务职责说明和官方联系渠道核对候选人。爬虫不会自行认定谁有采购权，也不会调用外部模型或发送邮件。
@@ -32,7 +30,7 @@ python scripts/prospect.py pack day1 review1
 | 谁能拍板？ | 未核实。没有证据说明当下在采购或更换供应商。 |
 | 第一句话怎么写？ | 看到你们曾为企业视频接入 ElevenLabs。请问如果要评估新的多语种配音方案，应该联系哪个团队？ |
 
-先把这家公司放进跟进表，确认具体职责和联系渠道后再计入当天人数。
+这张卡保留为公司线索，计入决策人 **0 位**。要是只拿到了创始人或发言人的名字，也按同样的规则处理。
 
 ## 统计今天有多少人通过审核
 
@@ -46,10 +44,10 @@ python scripts/prospect.py pack day1 review1
 | checked_on、verified | 实际核实日期 YYYY-MM-DD，人工逐项确认后才填 yes。 |
 
 ~~~sh
-python scripts/prospect.py count review1/review.csv --day 2026-12-20
+python scripts/prospect.py count review1/review.csv --day 2026-12-20 --html review1/daily.html
 ~~~
 
-换成当天日期。有往日已通过的记录时，追加参数 `--history history.csv`，历史表沿用同一格式。没有历史表时只在当天去重。多批结果要先合并成一张表，表头只保留一行。
+换成当天日期。打开 `review1/daily.html` 看中文日报。每次用新的报告文件名。有往日已通过的记录时，追加参数 `--history history.csv`，历史表沿用同一格式。没有历史表时只在当天去重。多批结果要先合并成一张表，表头只保留一行。
 
 输出中的 accepted 是按上述字段和人工标记通过的去重人数，remaining 是距离 100 人还差多少。repeat 表示重复，pending 表示当日待核，other_date_or_missing 表示日期缺失或不符。脚本只检查字段、链接格式和编号，不会核实网页内容、识别不同编号的同一个人，或验证能否联系到本人。
 

@@ -1,63 +1,109 @@
-![深度爬取 · Deep Crawl · by lesbella chen](assets/prospect.jpg)
+[![深度爬取｜查客户官网，先找谁谈？](assets/tour.jpg)](https://raw.githubusercontent.com/chen666830/ai-imposter/main/assets/tour.mp4)
 
-[English](README.md) · [下载源码](https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip) · [使用说明](usage.zh-CN.md) · [MIT 许可证](LICENSE)
+[▶ 看 32 秒演示](https://raw.githubusercontent.com/chen666830/ai-imposter/main/assets/tour.mp4) · [手机看动图](assets/tour.gif) · [上手教程](START.zh-CN.md) · [下载源码](https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip) · [English](README.en.md) · [MIT](LICENSE)
 
-# 深度爬取｜把客户官网变成 AI 能用的销售资料
+# 深度爬取｜查客户官网，找到第一封开发信的切入点
 
-**手上有 100 家公司的名单，今天先联系哪几家？第一封邮件写什么？**
+**给它一批公司官网。它帮你找出值得跟进的页面、标出遗漏，把原文和链接整理好，交给你常用的 AI。**
 
-我做 API 销售，每天都要开发新客户。要给一家陌生公司写邮件，最花时间的是翻官网、找合作公告，想清楚自己的产品能帮上什么忙。
+假设你卖多语种配音服务，想把产品卖给做企业视频的平台。你查到一家叫 **Synthesia** 的公司。它的官网有 897 条候选链接，你只来得及再看 4 页。先点哪 4 页？
 
-现在我把公司网址和关键词交给 Deep Crawl。它顺着链接查官网，把相关页面、正文和出处整理好。接下来用自己熟悉的 AI 筛客户、做跟进表、起草邮件。想核对哪句话，点回原文就能看。
+我们在这个官网做了[两次对照](cases/partner-comparison.json)，每次都先读首页和网站地图，再访问 4 个网址。
 
-**选一个你顺手的用法**
+| 查法 | 接下来查了什么 | 找到合作资料 |
+| --- | --- | ---: |
+| 默认排序 | 德语博客和分类页，含 1 个失效网址 | 0 页 |
+| 优先看网址里含 `partner` 的页面 | 技术合作页和 3 篇合作公告 | **4 页** |
 
-[下载免登录的跟进表工具](https://raw.githubusercontent.com/chen666830/ai-imposter/main/sales.html) · [打开方式](START.zh-CN.md#local)
+其中[一篇公告](https://www.synthesia.io/post/announcing-our-partnership-with-elevenlabs-for-texttospeech-and-voice-api-a17f0)说，Synthesia 已经用过 ElevenLabs 的语音服务。**你要开发的客户是 Synthesia，ElevenLabs 是它合作过的供应商。** 第一封信就可以问得具体些。
 
-| 你在用什么 | 从哪里开始 |
+> 看到你们给企业视频接入过 ElevenLabs 配音。如果要给同一段视频试几种新语言，哪支团队负责评估？我可以先做一组试听样本。
+
+[六步拓客](#workflow) · [架构和开源组件](#architecture) · [五期计划](#roadmap) · [让智能体安装](START.zh-CN.md#install)
+
+![智能选页、深度、补采、行业选择、资料交接、跟进与日报](assets/tour.gif)
+
+<a id="workflow"></a>
+
+## 六步拓客，从查官网到核实决策人
+
+### ① 智能爬取，先看最可能有用的页面
+
+把你要找的内容告诉爬虫。比如查合作公告用 `partner`，看价格用 `pricing`。它会根据网址里的词、翻页标记和网站地图给链接排队。多家官网轮流查，每家先看得分高的页面。
+
+<details>
+<summary>点开看每条链接怎么算分</summary>
+
+命中你的关键词加 60 分，分页或网站地图等加 50 分，团队、新闻等加 30 分，登录、购物车等减 100 分。其他加分线索包括页面标注的下一页和网站地图。
+
+</details>
+
+这套规则可以[直接查看](scripts/frontier.py)。在上面的案例里，语音合作公告从第 291 位排到第 2 位。网址里没有相关字样时，还得读正文确认。
+
+### ② 深度探索，跟着链接走到里面去
+
+首页算第 0 步。假如从首页点进产品，再点案例、客户故事、合作公告，就是走了 4 步。每一步都记下来，打开 `map.html` 就知道那篇公告是从哪儿找来的。
+
+默认第一轮走 2 步，第二轮最深到第 8 步，整个任务默认最多访问 40 个网址，单个主机最多 30 个。深度和访问次数都能调。[练习站实测](cases/depth.md)中，两次都访问了 12 页，把深度从 8 调到 9，才翻到第 10 页。
+
+### ③ 查漏补采，把第一轮没来得及看的链接捡回来
+
+第一轮每页默认先跟 4 条链接，其余候选记在 `first.json`。默认留出 13 次访问给第二轮。它会把暂时搁下的链接重新排序，也会顺着新发现的路径走。首轮没用完的次数可以接着用。
+
+**内置练习里，第一轮拿到 8 份正文，第二轮多拿到 13 份。** 第二轮查了首轮留下的 7 条链接，又查了 8 条新路径。去掉 1 份重复、记下 1 个失效网址，最终得到 21 份不同的正文。
+
+打开 `health.md` 看两轮差别。还有缺口就查 `gaps.jsonl`。标着 `depth` 就考虑加深，`budget` 就考虑增加总页数，`per_host` 就检查单站上限。404 在失败记录里单列。报告只覆盖已发现并记录的网址。
+
+### ④ 智能体协作，让 AI 读原文，给出跟进建议
+
+回到 Synthesia 的例子。优先查合作的那次访问了 6 个网址，扣掉网站地图，剩下 5 页正文。打包后，把 `agent.json` 交给能读文件的智能体。用手机就从 `index.txt` 选一条，把 `chat/` 里的对应文字贴过去。
+
+| 你让 AI 回答 | Synthesia 案例 |
 | --- | --- |
-| 手机上的豆包 | [复制一段现成资料，试写第一封开发信](START.zh-CN.md#mobile) |
-| WorkBuddy | [让 AI 把多家公司的资料整理成跟进表](START.zh-CN.md#workbuddy) |
-| Agnes Code | [打开调研资料，生成团队能用的 CSV 表格](START.zh-CN.md#agnes) |
-| Python | [自己抓官网，生成上面要用的文件](START.zh-CN.md#python) |
+| 谁是潜在客户？ | Synthesia，帮企业制作视频的平台。ElevenLabs 是它合作过的配音服务商。 |
+| 为什么值得跟？ | [官网公告](https://www.synthesia.io/post/announcing-our-partnership-with-elevenlabs-for-texttospeech-and-voice-api-a17f0)写明接入过语音 API，有同类使用场景。 |
+| 先找谁？ | 建议从技术合作团队问起，确认谁负责评估新语种。 |
+| 还缺什么？ | 谁能决定供应商、近期有没有新需求，都需要核实。 |
 
-只想先看效果？[拿一条真实公告试试](START.zh-CN.md#mobile)，手机上复制就行。 [五期计划](#roadmap)
+### ⑤ 拓客审核，分清公司线索和决策人
 
-## 如果你卖语音 API，会怎么开发 Synthesia 这家客户？
+**这条公告能记 1 家值得跟进的公司，核实的决策人仍是 0 位。** 在 `sales.html` 里写下一步、导出跟进表，留给销售去问。找到具体人后，再填 `review.csv`，每人一行。
 
-![从官网找到合作线索，整理成智能体资料包，再由销售核实决策人。案例动画根据抓取记录制作。](assets/prospect-zh.gif)
+核对姓名、公司、现任职务、决策职责和官方商务入口，附上在职、职责、联系页三条链接。填好人员编号和核实日期，人工确认后填 `verified=yes`。同一人从不同渠道找到，沿用同一个编号。[逐列填写说明](PROSPECTING.md)
 
-我们在视频生成公司 Synthesia 的官网跑了两次。两次都只允许访问 6 个网址，读完首页和网站地图，都还剩 **897 条链接**。接下来只够再看 4 页。
+### ⑥ 每日统计，今天离 100 人还差多少？
 
-| 设置 | 后 4 次访问去了哪里 | 找到的合作资料 |
-| --- | --- | --- |
-| 不给关键词 | 德语博客、分类和文章，其中 1 个网址返回 404 | 0 页 |
-| 关键词填 `partner` | 技术合作页、ElevenLabs、Shutterstock、Allied For Startups 合作公告 | 4 页 |
+我的日目标是核实 100 位决策人。**在审核表所在文件夹打开 `daily.html`**，就能看到当天进度。自检版叫 `demo-daily.html`。这张示例日报用了 4 行模拟数据。
 
-[核对两次访问的全部网址和结果](cases/partner-comparison.json) · [看四份原文](#research)
+![模拟日报，新增 2 人，待核 1 条，重复 1 条，离 100 人还差 98 人](assets/daily.png)
 
-对卖语音 API 的人来说，最值得读的是[这篇公告](https://www.synthesia.io/post/announcing-our-partnership-with-elevenlabs-for-texttospeech-and-voice-api-a17f0)。它写明 Synthesia 曾与 ElevenLabs 合作，为企业用户的视频提供语音服务。你现在知道对方有这类应用场景，也知道他们已有合作伙伴。
+[复制给智能体生成日报](START.zh-CN.md#daily)，或自己运行这条命令。
 
-**第一封邮件就有了具体的问法。**
+~~~sh
+python scripts/prospect.py count review1/review.csv --day 2026-12-20 --html review1/daily.html
+~~~
 
-> 你好，看到你们曾和 ElevenLabs 合作，为企业视频提供配音。我们做多语种语音 API，想请教一下，贵司如果评估新的配音方案，通常由哪个团队负责？如果方向合适，我可以用同一段脚本做一组不同语种的试听样本。
+把日期换成核实当天。加 `--history history.csv` 可以扣掉往日已核实的人。日报按编号和人工标记统计，重新生成时请换新文件名。已发邮件和客户回复另外记录。
 
-这封示例邮件只问一件事，谁负责评估。等对方指明团队，再发对口的试听样本。
+<a id="architecture"></a>
 
-## 从公司名单到当天的跟进表
+## 工具架构，谁负责哪一步？
 
-| 销售要解决的问题 | 社区版现在能做什么 |
-| --- | --- |
-| 几十家公司，先查哪几页？ | 一次传入多个官网，轮流访问。按网址里的关键词、分页和目录特征排序。可用 `partner` 找合作公告，用 `pricing` 找价格页。 |
-| 内容藏得深怎么办？ | 默认首轮最多往下走 2 步，第二轮可继续到 8 步，深度可调。练习站实测走了 9 步，找到了第 10 页。 |
-| 一次查多广？ | 默认两轮合计最多处理 40 个网址，单个主机最多 30 个。首轮每页优先展开 4 条链接，第二轮默认预留 13 次访问。都能调整。40 个网址不等于 40 家公司。 |
-| 怎么少做重复功？ | 标记正文相同的页面，记录每条链接从哪里发现。没访问、访问失败和正文重复分开看。 |
-| 智能体拿到什么？ | 本次 6 次访问去掉网站地图，留下 5 页正文。运行打包命令后，`agent.json` 包含标题、来源、正文和分析要求，可以交给你自己的智能体。想直接复制文字，打开 `index.txt` 和 `chat/`。 |
-| 怎么核对 100 人？ | 在 `review.csv` 填写核实结果，按人员编号去重，可对照往日记录，统计当天通过、待核、重复和还差多少人。 |
+```mermaid
+flowchart TD
+ A[目标官网和关键词] --> B[frontier 排序和多站轮换]
+ B --> C[public_web 检查访问规则并读取网页]
+ C --> D[解析正文与链接，按需使用 page_tools]
+ D --> E[explore 查重和两轮调度]
+ E -->|还有可查链接和额度| B
+ E --> F[路线图和采集报告]
+ E --> G[prospect 整理带出处的资料]
+ G --> H[智能体分析和跟进表]
+ H --> I[人工核实后填写 review.csv]
+ I --> J[prospect 去重和日报]
+```
 
-工具不自动发送邮件。它也不能发现所有未链接的网页。示例里，关键词组跑完后仍有 898 条待查链接，因为新页面又带来了更多链接。
-
-## 我们集成了什么？又自己做了什么？
+基础版用 Python 标准库即可运行。下面三个开源组件按需启用，同一份 HTML 可以同时做成清单和文档。智能体通过文件或复制文字接手，使用哪家 AI 由你决定。
 
 | 可选工具 | 在拓客时有什么用 |
 | --- | --- |
@@ -65,7 +111,7 @@
 | [Scrapling](https://github.com/D4Vinci/Scrapling) | 指定网页里要取的区域，比如合作伙伴列表中的公司名，逐条提取。 |
 | [Crawl4AI](https://github.com/unclecode/crawl4ai) | 把网页整理成保留标题和链接的 Markdown 文档，方便给智能体阅读。 |
 
-同一份网页可以同时做成清单和文档。我们在练习站用这三个工具读取了 2 页，拿到 20 条名言和 2 份文档。[查看测试记录](cases/extraction.json) · [安装方法](ENGINES.md)
+我们在练习站用这三个工具读取了 2 页，拿到 20 条名言和 2 份文档。[查看测试记录](cases/extraction.json) · [安装方法](ENGINES.md)
 
 Deep Crawl 自己负责[安排先后顺序](scripts/frontier.py)、[沿链接继续查和补抓](scripts/explore.py)、[回放访问路线](scripts/trail_view.py)、[准备智能体资料和统计审核结果](scripts/prospect.py)。基础版只用 Python 就能运行。
 
@@ -76,13 +122,27 @@ Deep Crawl 自己负责[安排先后顺序](scripts/frontier.py)、[沿链接继
 | 阶段 | 解决什么问题 | 公开进度 |
 | --- | --- | --- |
 | 一期 · 官网调研 | 多站点、关键词排序、深度抓取、第二轮补抓、查重、漏页报告、路线回放 | 已发布 |
-| 二期 · 销售跟进 | 把资料交给智能体，人工核实后统计新增人数 | 资料包、审核表、去重统计已发布。自动回填待做 |
+| 二期 · 销售跟进 | 把资料交给智能体，人工核实后统计新增人数 | 资料包、跟进表、人工审核表和本地日报已发布。自动回填待做 |
 | 三期 · 动态网页 | 看懂滚动后才出现的内容，保留截图，用 OCR 识别图片文字 | 社区版规划 |
 | 四期 · 持续跟踪 | 批量复查目标公司，只提醒新增的合作、产品或团队变化 | 社区版规划 |
 | 五期 · 团队协作 | 对接 CRM，跟踪线索分配、回复和约谈结果 | 社区版规划 |
 
 
 我给自己定的日目标是核实 100 位决策人。[查看我怎么去重、记进度和抽查结果](PROSPECTING.md)。
+
+## 先选行业，再选一个顺手的工具
+
+想开发短剧出海客户，可以先找发行商，查它有没有做过多语言版本。卖工业产品视频，就看厂商在哪些国家有经销商。[五个行业，五种找客户的思路](START.zh-CN.md#industry)
+
+**下面任选一种，不用全装。** 能运行命令的智能体可以帮你安装和自检。只能聊天的 AI 也能读资料、写开场白。
+
+- **[Agnes Code](https://agnescode.agnes-ai.cn/zh-Hans/)** 登录后可以免费使用内置模型，适合让 AI 操作项目文件、跑脚本、做表格。能使用终端时，把[安装提示词](START.zh-CN.md#install)交给它，跑完示例再整理公司资料。
+- **[WorkBuddy](START.zh-CN.md#workbuddy)** 适合把文件夹里的多份资料整理成表格。
+- **[Muse](START.zh-CN.md#muse)** 适合接着做你手上的客户调研。把资料发给它，请它按证据强弱列出下一步。
+- **[豆包](START.zh-CN.md#mobile)** 适合手机上贴一段资料试写开场白。
+- **Python** 适合自己调参数、跑批次。
+
+[让智能体帮我安装](START.zh-CN.md#install) · [手机直接试](START.zh-CN.md#mobile) · [查看验证范围](START.zh-CN.md#checks)
 
 ## 12 页都抓成功了，怎么还漏了第 10 页？
 
@@ -114,7 +174,7 @@ Deep Crawl 自己负责[安排先后顺序](scripts/frontier.py)、[沿链接继
 | [Shutterstock](https://www.synthesia.io/post/partnering-shutterstock-accelerate-ai-research) | 共同推进 AI 研究 | 292 → **3** |
 | [Allied For Startups](https://www.synthesia.io/post/synthesia-partners-allied-for-startups-strengthen-europe-innovation-ecosystem) | 支持欧洲创新与创业 | 293 → **4** |
 
-这次联网一共访问了 6 个网址，包括首页和网站地图。为了弄清关键词有没有用，我们又把保存下来的 897 条链接在本地重新排了一次。表里的内容摘要由我们阅读原文后整理。
+两次对照各访问 6 个网址，包括首页和网站地图。为了弄清关键词有没有用，我们又把保存下来的 897 条链接在本地重新排了一次。表里的内容摘要由我们阅读原文后整理。
 
 [查看测试方法](cases/README.md) · [下载源码后打开排序演示](demo/map.html)
 
@@ -124,7 +184,7 @@ Deep Crawl 自己负责[安排先后顺序](scripts/frontier.py)、[沿链接继
 
 [下载项目压缩包](https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip)，解压后在项目文件夹打开终端。基础功能只需要 Python 3.10 或更高版本，不需要 API 密钥，也不用先安装上面三个工具。
 
-**先跑一个离线示例。** 这个模拟网站特意放了一条失效链接和一页重复内容，方便你看报告里怎样记录它们。
+**先跑一次自检。** 运行 `python quickstart.py`，按输出提示打开示例日报和跟进工具。只想看爬虫部分，也可以单独跑下面的命令。 这个模拟网站特意放了一条失效链接和一页重复内容，方便你看报告里怎样记录它们。
 
 ~~~sh
 python scripts/explore.py --demo --out my-run
