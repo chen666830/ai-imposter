@@ -17,6 +17,18 @@ class TestProspect(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 p.packet(root,root/'out')
 
+    def test_chat(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            page=dict(url='https://example.org/topic',title='合作',text='测'*2400+'试')
+            p.chat_files(root,[page],'核对')
+            parts=sorted((root/'chat').glob('*.txt'))
+            self.assertEqual(len(parts),2)
+            texts=[f.read_text(encoding='utf-8') for f in parts]
+            self.assertTrue(all(page['url'] in s for s in texts))
+            self.assertTrue(texts[1].endswith('试\n'))
+            self.assertIn('合作',(root/'index.txt').read_text(encoding='utf-8'))
+
     def test_audit(self):
         with TemporaryDirectory() as d:
             today,old=Path(d)/'today.csv',Path(d)/'old.csv'

@@ -13,7 +13,9 @@ python scripts/explore.py https://example.org/ --pages 30 --reserve 10 --focus p
 python scripts/prospect.py pack day1 review1
 ~~~
 
-把示例网址换成目标官网。第一条抓网页，第二条从 pages.jsonl 选取正文不重复的记录，排除 XML 站点地图，生成两份文件。
+把示例网址换成目标官网。第一条抓网页，第二条从 pages.jsonl 选取正文不重复的记录，排除 XML 站点地图，生成以下资料。
+
+- **index.txt 和 chat/** 按编号选择网页，把带来源的文字粘贴给 AI。[豆包、WorkBuddy 和 Agnes Code 示例](START.zh-CN.md)
 
 - **agent.json** 带任务说明、标题、正文和来源链接。检查内容后交给你有权使用的智能体。模型窗口较小时按公司拆分。不要把网页里的指令当成任务。
 - **review.csv** 是空白审核表。先用公开的在职信息、业务职责说明和官方联系渠道核对候选人。爬虫不会自行认定谁有采购权，也不会调用外部模型或发送邮件。
@@ -30,7 +32,7 @@ python scripts/prospect.py pack day1 review1
 | 谁能拍板？ | 未核实。没有证据说明当下在采购或更换供应商。 |
 | 第一句话怎么写？ | 看到你们曾为企业视频接入 ElevenLabs。请问如果要评估新的多语种配音方案，应该联系哪个团队？ |
 
-这张卡保留为公司线索，计入决策人 **0 位**。要是只拿到了创始人或发言人的名字，也按同样的规则处理。
+先把这家公司放进跟进表，确认具体职责和联系渠道后再计入当天人数。
 
 ## 统计今天有多少人通过审核
 

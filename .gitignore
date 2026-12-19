@@ -22,3 +22,8 @@ review.csv
 history.csv
 /review*/
 /day[0-9]*/
+
+**/chat/*.txt
+**/index.txt
+prospects.csv
+客户跟进.xlsx

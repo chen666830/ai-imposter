@@ -23,9 +23,15 @@ Two runs on Synthesia's website. Six URL attempts each. After the homepage and s
 
 [Inspect both runs](cases/partner-comparison.json) · [Read the four sources](#research)
 
-The [ElevenLabs announcement](https://www.synthesia.io/post/announcing-our-partnership-with-elevenlabs-for-texttospeech-and-voice-api-a17f0) shows an existing voice integration. A useful first question might be “Which team evaluates new multilingual voice APIs for enterprise video?” The announcement proves neither buying intent nor who controls the budget.
+The [ElevenLabs announcement](https://www.synthesia.io/post/announcing-our-partnership-with-elevenlabs-for-texttospeech-and-voice-api-a17f0) shows an existing voice integration. A useful first question might be “Which team evaluates new multilingual voice APIs for enterprise video?” Open the [copy-and-paste example](START.zh-CN.md#mobile) to try a first message with your AI assistant.
 
-**Our goal is 100 verified decision-makers per working day.** This example produced five source pages after removing the sitemap, one account worth researching and zero verified buyers. We have not demonstrated daily throughput or an advantage over other crawlers.
+## Use the tools you already have
+
+- **Doubao or another chat assistant** — pick a page in `index.txt` and paste its numbered text files from `chat/`. Each part includes the source URL.
+- **WorkBuddy or Agnes Code** — give your desktop assistant access to the research folder and ask it to draft a follow-up table. [Example prompts in Chinese](START.zh-CN.md)
+- **Python** — run the crawler and export the same evidence as plain text and structured JSON.
+
+The handoff uses files or pasted text. [See the workflow and verification scope](START.zh-CN.md).
 
 ## How it works
 

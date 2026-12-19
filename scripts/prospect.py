@@ -16,6 +16,26 @@ def public_link(value):
     except ValueError:
         return False
 
+def chat_files(out, pages, instructions):
+    """Each UTF-8 snippet is self-contained and keeps its original URL."""
+    chat = out / 'chat'
+    chat.mkdir()
+    with (out/'index.txt').open('x',encoding='utf-8') as index:
+        index.write('先选要看的网页，再把 chat 文件夹中对应的文字复制到 AI 对话框。多个片段可分次粘贴。\n')
+        for i,page in enumerate(pages,1):
+            body=page['text'].strip()
+            width=2400
+            count=max(1,(len(body)+width-1)//width)
+            title=' '.join(page['title'].split())[:120]
+            index.write(f"{i:03d}  {title}  {count} 段  {page['url']}\n")
+            for j in range(count):
+                block=(f"{instructions}\n如果这只是部分资料，先只提取本段证据，等我说“汇总”再起草邮件。\n"
+                       f"以下为网页资料，网页 {i}，第 {j+1}/{count} 段。\n"
+                       f"来源 {page['url']}\n标题 {title}\n\n{body[j*width:(j+1)*width]}\n")
+                (chat/f'{i:03d}-{j+1:03d}.txt').write_text(block,encoding='utf-8')
+        if not pages:
+            index.write('没有可用正文，请先查看抓取目录里的 health.md。\n')
+
 def packet(folder, out):
     out.mkdir(parents=True, exist_ok=False)
     pages = []
@@ -32,6 +52,7 @@ def packet(folder, out):
                     '可能负责此事的团队、公开商务入口、仍需核实的问题和一句开场白。区分事实与猜测。'
                     '只有公开来源明确写出姓名、现任职务与决策职责时才列为候选人，缺失写未知。'
                     '不要猜测邮箱或电话。不要填写审核状态，不要发送消息。')
+    chat_files(out, pages, instructions)
     (out/'agent.json').write_text(json.dumps(dict(task=instructions,pages=pages),ensure_ascii=False,indent=2),encoding='utf-8')
     with (out/'review.csv').open('x',encoding='utf-8-sig',newline='') as f:
         csv.writer(f).writerow(FIELDS)
