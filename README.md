@@ -1,25 +1,51 @@
-![Deep Crawl · 深度爬取 · by lesbella chen](assets/cover.jpg)
+![Deep Crawl · 深度爬取 · by lesbella chen](assets/prospect-en.jpg)
 
 [中文介绍](README.zh-CN.md) · [Field notes](cases/README.md) · [Optional tools](ENGINES.md) · [Contribute](CONTRIBUTING.md) · [MIT License](LICENSE)
 
-# Deep Crawl · 深度爬取
+# Deep Crawl · Open-source web research for B2B sales
 
-**12 pages fetched. Zero errors. So where’s page 10?**
+**Which companies already use a product like yours, and what would you ask them first?**
 
-Deep Crawl is a Python web crawler that records which links it skipped and why. Follow a page back to its source, prioritize URLs by keyword and revisit skipped links with a second pass.
+Give this Python crawler a list of company websites and a keyword. It prioritizes likely pages by URL, follows deeper links, flags duplicate text, and bundles the evidence for your AI agent. A human reviews the decision-maker and the public business contact channel.
 
-[Download ZIP](https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip) · [Run offline](#demo) · [Market research example](#research)
+[中文拓客案例](README.zh-CN.md) · [Download ZIP](https://github.com/chen666830/ai-imposter/archive/refs/heads/main.zip) · [Try offline](#demo) · [Agent handoff](PROSPECTING.md)
 
-![Two real runs with a limit of 12 URLs. Raising the depth limit from eight to nine allowed the crawler to fetch page ten.](assets/page-ten.gif)
+![Animated walkthrough of a recorded Synthesia crawl with sample analysis and an unsent draft](assets/prospect-en.gif)
 
-<details>
-<summary>See the result without installing anything</summary>
+## Selling voice APIs? Here's a reason to start a conversation
 
-Page 10 was nine clicks from the homepage. The crawler found its link on page 9 but stopped at the eight-click limit. Raising that limit by one replaced a tag page with the missing listing page, keeping the total at 12.
+Two runs on Synthesia's website. Six URL attempts each. After the homepage and sitemap, both runs had 897 candidates and just four visits left.
 
-[Compare the two runs](cases/depth.md)
+| Setting | Next four attempts | Partnership pages |
+| --- | --- | ---: |
+| Default ranking | German blog pages, including one 404 | 0 |
+| Boost URLs containing `partner` | Technology partners and three announcements | 4 |
 
-</details>
+[Inspect both runs](cases/partner-comparison.json) · [Read the four sources](#research)
+
+The [ElevenLabs announcement](https://www.synthesia.io/post/announcing-our-partnership-with-elevenlabs-for-texttospeech-and-voice-api-a17f0) shows an existing voice integration. A useful first question might be “Which team evaluates new multilingual voice APIs for enterprise video?” The announcement proves neither buying intent nor who controls the budget.
+
+**Our goal is 100 verified decision-makers per working day.** This example produced five source pages after removing the sitemap, one account worth researching and zero verified buyers. We have not demonstrated daily throughput or an advantage over other crawlers.
+
+## How it works
+
+1. Pass multiple authorized company URLs. By default, Deep Crawl rotates among hosts, attempts up to 40 URLs in total and 30 per host, and reserves 13 attempts for a second pass. Default depth limits are two hops on the first pass and eight overall.
+2. Inspect the path map, text duplicates and skipped-link report. Optionally use curl_cffi for retrieval, Scrapling for lists and Crawl4AI for Markdown.
+3. Run `python scripts/prospect.py pack site-run review1` after crawling. Review the source text before sharing agent.json with your own agent. Use review.csv for human verification and count unique IDs against prior records. [Instructions](PROSPECTING.md#agent-handoff-and-daily-counts)
+
+## Five phases
+
+| Phase | Community edition |
+| --- | --- |
+| 1 · Website research | Released. Prioritization, two-pass crawling, deduplication and path replay. |
+| 2 · Sales workflow | Agent-ready evidence, review template and daily counts released. Automatic write-back planned. |
+| 3 · Dynamic content | Planned. JavaScript rendering, screenshots and OCR. |
+| 4 · Change tracking | Planned. Surface new partnerships and product changes across accounts. |
+| 5 · Team workflows | Planned. CRM handoff, replies and meeting outcomes. |
+
+No release dates are promised. The private decision-maker research method stays private.
+
+## How can 12 successful visits miss page 10?
 
 On Quotes to Scrape we got nine listing pages and three tag pages. The crawler had already found the link to page 10. Its log showed the depth limit had been reached. Getting to that page took nine clicks, and we had allowed eight.
 

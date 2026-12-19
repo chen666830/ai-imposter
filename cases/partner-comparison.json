@@ -1,0 +1,214 @@
+{
+  "proof": {
+    "focus": "partner",
+    "report": {
+      "mode": "public",
+      "first": {
+        "attempted": 2,
+        "unique": 2,
+        "duplicate": 0,
+        "empty": 0,
+        "errors": 0,
+        "linked": 0,
+        "waiting": 897,
+        "max_depth": 1
+      },
+      "final": {
+        "attempted": 6,
+        "unique": 6,
+        "duplicate": 0,
+        "empty": 0,
+        "errors": 0,
+        "linked": 0,
+        "waiting": 898,
+        "max_depth": 2
+      },
+      "second": {
+        "attempted": 4,
+        "new_unique": 4,
+        "from_first_gaps": 4,
+        "new_paths": 0
+      },
+      "limits": {
+        "pages": 6,
+        "reserve": 4,
+        "depth": 8,
+        "per_host": 30,
+        "fanout": 1,
+        "first_depth": 2
+      },
+      "gap_reasons": {
+        "budget": 898
+      },
+      "excluded_edges": {
+        "scope": 568
+      },
+      "errors": {},
+      "tracking_limit": 1000,
+      "map_nodes": 6
+    },
+    "visits": [
+      {
+        "step": 1,
+        "round": 1,
+        "url": "https://www.synthesia.io/",
+        "state": "unique",
+        "depth": 0,
+        "title": "Synthesia: #1 AI Video Platform for Business",
+        "error": null
+      },
+      {
+        "step": 2,
+        "round": 1,
+        "url": "https://www.synthesia.io/sitemap.xml",
+        "state": "unique",
+        "depth": 1,
+        "title": "",
+        "error": null
+      },
+      {
+        "step": 3,
+        "round": 2,
+        "url": "https://www.synthesia.io/partners/technology-partners",
+        "state": "unique",
+        "depth": 2,
+        "title": "Become a Synthesia Technology Partner",
+        "error": null
+      },
+      {
+        "step": 4,
+        "round": 2,
+        "url": "https://www.synthesia.io/post/announcing-our-partnership-with-elevenlabs-for-texttospeech-and-voice-api-a17f0",
+        "state": "unique",
+        "depth": 2,
+        "title": "Announcing our partnership with ElevenLabs for text-to-speech and voice API",
+        "error": null
+      },
+      {
+        "step": 5,
+        "round": 2,
+        "url": "https://www.synthesia.io/post/partnering-shutterstock-accelerate-ai-research",
+        "state": "unique",
+        "depth": 2,
+        "title": "Partnering with Shutterstock to accelerate our AI research efforts",
+        "error": null
+      },
+      {
+        "step": 6,
+        "round": 2,
+        "url": "https://www.synthesia.io/post/synthesia-partners-allied-for-startups-strengthen-europe-innovation-ecosystem",
+        "state": "unique",
+        "depth": 2,
+        "title": "Synthesia partners with Allied For Startups to strengthen Europe’s innovation ecosystem",
+        "error": null
+      }
+    ]
+  },
+  "control": {
+    "focus": "",
+    "report": {
+      "mode": "public",
+      "first": {
+        "attempted": 2,
+        "unique": 2,
+        "duplicate": 0,
+        "empty": 0,
+        "errors": 0,
+        "linked": 0,
+        "waiting": 897,
+        "max_depth": 1
+      },
+      "final": {
+        "attempted": 6,
+        "unique": 5,
+        "duplicate": 0,
+        "empty": 0,
+        "errors": 1,
+        "linked": 0,
+        "waiting": 936,
+        "max_depth": 2
+      },
+      "second": {
+        "attempted": 4,
+        "new_unique": 3,
+        "from_first_gaps": 4,
+        "new_paths": 0
+      },
+      "limits": {
+        "pages": 6,
+        "reserve": 4,
+        "depth": 8,
+        "per_host": 30,
+        "fanout": 1,
+        "first_depth": 2
+      },
+      "gap_reasons": {
+        "budget": 936
+      },
+      "excluded_edges": {
+        "scope": 459
+      },
+      "errors": {
+        "HTTP 404": 1
+      },
+      "tracking_limit": 1000,
+      "map_nodes": 6
+    },
+    "visits": [
+      {
+        "step": 1,
+        "round": 1,
+        "url": "https://www.synthesia.io/",
+        "state": "unique",
+        "depth": 0,
+        "title": "Synthesia: #1 AI Video Platform for Business",
+        "error": null
+      },
+      {
+        "step": 2,
+        "round": 1,
+        "url": "https://www.synthesia.io/sitemap.xml",
+        "state": "unique",
+        "depth": 1,
+        "title": "",
+        "error": null
+      },
+      {
+        "step": 3,
+        "round": 2,
+        "url": "https://www.synthesia.io/de/blog/category/alternativen",
+        "state": "unique",
+        "depth": 2,
+        "title": "Alternativen zu Synthesia im Vergleich – Synthesia Blog",
+        "error": null
+      },
+      {
+        "step": 4,
+        "round": 2,
+        "url": "https://www.synthesia.io/de/post/schulungsvideos",
+        "state": "unique",
+        "depth": 2,
+        "title": "Effektive Schulungsvideos in 5 einfachen Schritten erstellen",
+        "error": null
+      },
+      {
+        "step": 5,
+        "round": 2,
+        "url": "https://www.synthesia.io/de/blog",
+        "state": "unique",
+        "depth": 2,
+        "title": "Synthesia Blog | Anleitungen, Fallstudien und mehr",
+        "error": null
+      },
+      {
+        "step": 6,
+        "round": 2,
+        "url": "https://www.synthesia.io/de/blog/category/ki",
+        "state": "error",
+        "depth": 2,
+        "title": null,
+        "error": null
+      }
+    ]
+  }
+}

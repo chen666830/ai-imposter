@@ -15,3 +15,10 @@ __pycache__/
 *.key
 /shots/
 venv/
+
+# Local sales research and human review data
+agent.json
+review.csv
+history.csv
+/review*/
+/day[0-9]*/
